@@ -9,6 +9,52 @@
 
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%2314315C'/><text x='50%' y='55%' dominant-baseline='middle' text-anchor='middle' font-size='44' font-family='sans-serif' font-weight='900' fill='%23FEBF07'>MR</text></svg>" type="image/svg+xml">
 
+    <!-- PRECARGA INMEDIATA DEL VIDEO EN RAM + CACHÉ (ANTES QUE FUENTES Y CSS) -->
+    <script>
+        window.__mrVideoPromise = (async () => {
+            const cacheKey = './fondomiamiplayaycalle.mp4';
+            const sources = [
+                './fondomiamiplayaycalle.mp4',
+                'https://linkuniversal.github.io/arquitectura/fondomiamiplayaycalle.mp4',
+                'https://raw.githubusercontent.com/linkuniversal/arquitectura/main/fondomiamiplayaycalle.mp4'
+            ];
+
+            try {
+                if ('caches' in window && location.protocol.startsWith('http')) {
+                    const cache = await caches.open('mr-bg-video-v1');
+                    const hit = await cache.match(cacheKey);
+                    if (hit) {
+                        const b = await hit.blob();
+                        if (b.size > 50000) return URL.createObjectURL(b);
+                    }
+                }
+            } catch (_) {}
+
+            for (const url of sources) {
+                try {
+                    const res = await fetch(url, { priority: 'high', cache: 'force-cache' });
+                    if (!res.ok) continue;
+                    const ct = (res.headers.get('content-type') || '').toLowerCase();
+                    if (ct.includes('text/html')) continue;
+                    const blob = await res.blob();
+                    if (blob.size < 50000) continue;
+
+                    try {
+                        if ('caches' in window && location.protocol.startsWith('http')) {
+                            const cache = await caches.open('mr-bg-video-v1');
+                            await cache.put(cacheKey, new Response(blob, {
+                                headers: { 'Content-Type': 'video/mp4' }
+                            }));
+                        }
+                    } catch (_) {}
+
+                    return URL.createObjectURL(blob);
+                } catch (_) {}
+            }
+            return null;
+        })();
+    </script>
+
     <!-- TIPOGRAFÍAS EDITORIALES MODERNAS -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -93,6 +139,12 @@
             object-position: center;
             display: block;
             transform: scale(1.02);
+            opacity: 0;
+            transition: opacity 0.35s ease;
+        }
+
+        .video-stage video.is-ready {
+            opacity: 1;
         }
 
         .video-scrim {
@@ -733,12 +785,9 @@
 </head>
 <body>
 
-    <!-- 1. VIDEO FULLSCREEN DE FONDO (SECUENCIA PING-PONG: IR -> VOLVER -> IR) -->
+    <!-- 1. VIDEO FULLSCREEN DE FONDO (CARGADO EN RAM + PING-PONG) -->
     <div class="video-stage" aria-hidden="true">
-        <video id="bgVideo" autoplay muted playsinline webkit-playsinline preload="auto">
-            <source src="./fondomiamiplayaycalle.mp4#t=0.001" type="video/mp4">
-            <source src="https://raw.githubusercontent.com/linkuniversal/arquitectura/main/fondomiamiplayaycalle.mp4#t=0.001" type="video/mp4">
-        </video>
+        <video id="bgVideo" autoplay muted playsinline webkit-playsinline preload="auto"></video>
     </div>
     <div class="video-scrim" aria-hidden="true"></div>
 
@@ -1109,17 +1158,38 @@
         }
 
         /* =========================================================
-           VIDEO DE FONDO PING-PONG (IR -> VOLVER -> IR -> VOLVER)
+           VIDEO DE FONDO EN RAM + CACHÉ + PING-PONG (CARGA INSTANTÁNEA)
            ========================================================= */
-        function initBgVideo() {
+        async function initBgVideo() {
             const v = document.getElementById('bgVideo');
             if (!v) return;
+
             v.defaultMuted = true;
             v.muted = true;
+            v.playsInline = true;
+            v.setAttribute('playsinline', '');
+            v.setAttribute('webkit-playsinline', '');
             v.loop = false;
+
+            const markReady = () => v.classList.add('is-ready');
+            v.addEventListener('loadeddata', markReady, { once: true });
+            v.addEventListener('canplay', markReady, { once: true });
+            v.addEventListener('playing', markReady, { once: true });
+
+            let blobUrl = null;
+            try {
+                blobUrl = await window.__mrVideoPromise;
+            } catch (_) {}
+
+            if (blobUrl) {
+                v.src = blobUrl;
+            } else {
+                v.src = './fondomiamiplayaycalle.mp4';
+            }
 
             let dir = 1;
             let revTimer = null;
+            let seekStartedAt = 0;
 
             const startForward = () => {
                 if (revTimer) { clearInterval(revTimer); revTimer = null; }
@@ -1136,10 +1206,23 @@
                 if (revTimer) clearInterval(revTimer);
 
                 let lastTs = performance.now();
+                seekStartedAt = 0;
+
                 revTimer = setInterval(() => {
                     if (dir !== -1) { clearInterval(revTimer); revTimer = null; return; }
-                    if (v.seeking) return;
                     const now = performance.now();
+
+                    if (v.seeking) {
+                        if (!seekStartedAt) seekStartedAt = now;
+                        if (now - seekStartedAt < 450) return;
+                        // Si un dispositivo muy lento traba el seek, retoma adelante sin colgarse
+                        seekStartedAt = 0;
+                        v.currentTime = 0;
+                        startForward();
+                        return;
+                    }
+
+                    seekStartedAt = 0;
                     const dt = Math.min(0.08, Math.max(0.025, (now - lastTs) / 1000));
                     lastTs = now;
 
@@ -1159,8 +1242,7 @@
             });
             v.addEventListener('ended', startReverse);
 
-            v.addEventListener('loadeddata', startForward, { once: true });
-            v.addEventListener('canplay', startForward, { once: true });
+            if (v.readyState >= 2) markReady();
             window.addEventListener('touchstart', () => { if (dir === 1 && v.paused) startForward(); }, { once: true, passive: true });
             window.addEventListener('pointerdown', () => { if (dir === 1 && v.paused) startForward(); }, { once: true, passive: true });
             startForward();
