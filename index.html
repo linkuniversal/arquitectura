@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>MIAMI REALTY · South Florida Condos &amp; Homes</title>
-    <meta name="description" content="South Florida Condos &amp; Homes. Downtown Miami, Brickell, Miami Beach, Sunny Isles &amp; Surfside. Over 16+ years of local real estate expertise.">
+    <title>MIAMI REALTY · Local Miami Real Estate</title>
+    <meta name="description" content="Local Miami Real Estate, serving Downtown Miami, Brickell, Miami Beach, Sunny Isles, Surfside &amp; surrounding South Florida communities.">
     <meta name="theme-color" content="#14315C">
 
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%2314315C'/><text x='50%' y='55%' dominant-baseline='middle' text-anchor='middle' font-size='44' font-family='sans-serif' font-weight='900' fill='%23FEBF07'>MR</text></svg>" type="image/svg+xml">
@@ -24,8 +24,8 @@
             --mr-gold: #FEBF07;
             --mr-gold-soft: rgba(254, 191, 7, 0.22);
             --mr-white: #FFFFFF;
-            --mr-soft: rgba(255, 255, 255, 0.84);
-            --mr-muted: rgba(255, 255, 255, 0.58);
+            --mr-soft: rgba(255, 255, 255, 0.86);
+            --mr-muted: rgba(255, 255, 255, 0.62);
 
             --glass-card: rgba(20, 49, 92, 0.42);
             --glass-card-hover: rgba(20, 49, 92, 0.60);
@@ -65,7 +65,7 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            padding: clamp(16px, 4vh, 36px) 16px calc(24px + env(safe-area-inset-bottom, 0px));
+            padding: clamp(24px, 5vh, 48px) 18px calc(32px + env(safe-area-inset-bottom, 0px));
             position: relative;
             overflow-x: clip;
             -webkit-font-smoothing: antialiased;
@@ -106,17 +106,17 @@
         }
 
         /* ==========================================================================
-           3. SHELL RESPONSIVE (MÓVIL · TABLET · PC)
+           3. SHELL RESPONSIVE CON MÁS AIRE VISUAL (MÓVIL · TABLET · PC)
            ========================================================================== */
         .hub-shell {
             position: relative;
             z-index: 10;
             width: 100%;
-            max-width: 540px;
+            max-width: 550px;
             margin: 0 auto;
             display: flex;
             flex-direction: column;
-            gap: 16px;
+            gap: clamp(20px, 3vh, 26px);
         }
 
         /* ==========================================================================
@@ -134,7 +134,7 @@
             display: inline-flex;
             align-items: center;
             gap: 7px;
-            padding: 6px 12px;
+            padding: 6px 13px;
             border-radius: 999px;
             background: rgba(20, 49, 92, 0.56);
             backdrop-filter: blur(16px);
@@ -184,62 +184,55 @@
         }
 
         /* ==========================================================================
-           5. CABECERA HERO EDITORIAL
+           5. CABECERA HERO: LOGO SUELTO DE ALTA JERARQUÍA + AIRE VISUAL
            ========================================================================== */
         .hero-header {
             text-align: center;
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 10px;
-            padding: 8px 0 4px;
+            gap: 12px;
+            padding: 14px 0 8px;
             animation: fadeSlideDown 0.9s var(--ease-spring) both;
         }
 
-        .brand-mark-pill {
-            display: inline-flex;
+        .brand-mark-free {
+            display: flex;
             flex-direction: column;
             align-items: center;
-            padding: 10px 22px;
-            border-radius: 16px;
-            background: rgba(20, 49, 92, 0.72);
-            backdrop-filter: blur(18px);
-            -webkit-backdrop-filter: blur(18px);
-            border: 1px solid rgba(254, 191, 7, 0.45);
-            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+            gap: 5px;
+            margin-bottom: 6px;
         }
 
         .brand-mark-top {
             font-family: var(--font-display);
-            font-size: clamp(1.55rem, 5vw, 1.9rem);
+            font-size: clamp(2.55rem, 9.5vw, 3.55rem);
             font-weight: 900;
-            letter-spacing: 0.06em;
-            line-height: 1;
+            letter-spacing: 0.08em;
+            line-height: 0.95;
             color: var(--mr-gold);
+            text-shadow: 0 8px 28px rgba(0, 0, 0, 0.65), 0 0 24px rgba(254, 191, 7, 0.25);
         }
 
         .brand-mark-sub {
-            margin-top: 4px;
-            padding: 2px 8px;
-            background: var(--mr-white);
-            color: var(--mr-navy);
             font-family: var(--font-mono);
-            font-size: 0.60rem;
+            font-size: clamp(0.68rem, 2.3vw, 0.80rem);
             font-weight: 700;
-            letter-spacing: 0.16em;
-            border-radius: 4px;
+            letter-spacing: 0.34em;
+            color: var(--mr-white);
             text-transform: uppercase;
+            text-shadow: 0 3px 14px rgba(0, 0, 0, 0.75);
+            padding-left: 0.34em;
         }
 
         .hero-h1 {
             font-family: var(--font-display);
-            font-size: clamp(1.65rem, 5.4vw, 2.25rem);
+            font-size: clamp(1.45rem, 4.6vw, 1.95rem);
             font-weight: 700;
             letter-spacing: -0.02em;
-            line-height: 1.12;
+            line-height: 1.15;
             color: var(--mr-white);
             text-shadow: 0 6px 24px rgba(0, 0, 0, 0.55);
-            margin-top: 2px;
         }
 
         .hero-h1 span {
@@ -252,6 +245,8 @@
             color: var(--mr-soft);
             letter-spacing: 0.04em;
             text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+            max-width: 440px;
+            line-height: 1.45;
         }
 
         /* ==========================================================================
@@ -275,7 +270,6 @@
             will-change: transform;
         }
 
-        /* Reflejo especular dinámico al pasar el puntero */
         .tilt-card::before {
             content: '';
             position: absolute;
@@ -312,13 +306,13 @@
             z-index: 2;
         }
 
-        /* CTA PRINCIPAL WHATSAPP (CON REFLEJO SUAVE PERIÓDICO) */
+        /* CTA PRINCIPAL WHATSAPP */
         .hero-cta-wpp {
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 14px;
-            padding: 16px 20px;
+            padding: 18px 22px;
             border-radius: 22px;
             background: linear-gradient(135deg, rgba(20, 49, 92, 0.78) 0%, rgba(11, 27, 54, 0.88) 100%);
             border: 1.5px solid var(--mr-gold);
@@ -394,12 +388,12 @@
         .cta-gold-circle svg { width: 22px; height: 22px; fill: currentColor; }
 
         /* ==========================================================================
-           7. GRILLA DE ACCIONES INTELIGENTES (RESPONSIVE MÓVIL / TABLET / PC)
+           7. GRILLA DE ACCIONES INTELIGENTES (CON MAYOR ESPACIADO)
            ========================================================================== */
         .bento-actions {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 11px;
+            gap: 14px;
             animation: fadeSlideUp 0.9s var(--ease-spring) 0.16s both;
         }
 
@@ -411,13 +405,13 @@
         .bento-span-2 { grid-column: span 2; }
 
         .action-card {
-            padding: 16px;
+            padding: 20px 18px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            gap: 12px;
+            gap: 14px;
             text-align: left;
-            min-height: 116px;
+            min-height: 128px;
         }
 
         .action-card.is-row {
@@ -425,7 +419,7 @@
             flex-direction: row;
             align-items: center;
             justify-content: space-between;
-            padding: 14px 18px;
+            padding: 16px 20px;
         }
 
         .card-head-row {
@@ -445,8 +439,8 @@
         }
 
         .card-icon {
-            width: 30px;
-            height: 30px;
+            width: 32px;
+            height: 32px;
             border-radius: 10px;
             background: rgba(255, 255, 255, 0.12);
             border: 1px solid rgba(255, 255, 255, 0.22);
@@ -461,17 +455,17 @@
 
         .card-title {
             font-family: var(--font-display);
-            font-size: 1.04rem;
+            font-size: 1.06rem;
             font-weight: 700;
             color: var(--mr-white);
             line-height: 1.15;
         }
 
         .card-desc {
-            font-size: 0.74rem;
+            font-size: 0.75rem;
             color: var(--mr-soft);
-            line-height: 1.35;
-            margin-top: 3px;
+            line-height: 1.38;
+            margin-top: 4px;
         }
 
         /* ==========================================================================
@@ -480,7 +474,7 @@
         .social-row {
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 10px;
+            gap: 12px;
             animation: fadeSlideUp 0.9s var(--ease-spring) 0.24s both;
         }
 
@@ -489,14 +483,14 @@
         }
 
         .social-pill {
-            padding: 11px 12px;
+            padding: 13px 14px;
             border-radius: 16px;
             display: flex;
             align-items: center;
             justify-content: center;
             gap: 8px;
             font-family: var(--font-display);
-            font-size: 0.84rem;
+            font-size: 0.85rem;
             font-weight: 600;
             color: var(--mr-white);
         }
@@ -514,8 +508,8 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 4px;
-            padding-top: 4px;
+            gap: 5px;
+            padding-top: 8px;
             animation: fadeSlideUp 0.9s var(--ease-spring) 0.30s both;
         }
 
@@ -534,7 +528,7 @@
         }
 
         /* ==========================================================================
-           9. MODALES MINIMALISTAS (LISTINGS & HOME VALUATION)
+           9. MODALES MINIMALISTAS (LISTINGS & BUY/SELL/VALUATION)
            ========================================================================== */
         .modal-overlay {
             position: fixed;
@@ -565,7 +559,7 @@
             background: linear-gradient(165deg, rgba(20, 49, 92, 0.96) 0%, rgba(10, 24, 48, 0.98) 100%);
             border: 1.5px solid rgba(254, 191, 7, 0.45);
             border-radius: 24px;
-            padding: 22px 18px;
+            padding: 24px 20px;
             box-shadow: 0 28px 64px rgba(0, 0, 0, 0.65);
             display: flex;
             flex-direction: column;
@@ -677,11 +671,10 @@
             white-space: nowrap;
         }
 
-        /* Selector rápido Valuation / Advisory */
         .form-field {
             display: flex;
             flex-direction: column;
-            gap: 6px;
+            gap: 7px;
         }
 
         .form-lbl {
@@ -740,9 +733,9 @@
 </head>
 <body>
 
-    <!-- 1. VIDEO FULLSCREEN DE FONDO -->
+    <!-- 1. VIDEO FULLSCREEN DE FONDO (SECUENCIA PING-PONG: IR -> VOLVER -> IR) -->
     <div class="video-stage" aria-hidden="true">
-        <video id="bgVideo" autoplay loop muted playsinline webkit-playsinline preload="auto">
+        <video id="bgVideo" autoplay muted playsinline webkit-playsinline preload="auto">
             <source src="./fondomiamiplayaycalle.mp4#t=0.001" type="video/mp4">
             <source src="https://raw.githubusercontent.com/linkuniversal/arquitectura/main/fondomiamiplayaycalle.mp4#t=0.001" type="video/mp4">
         </video>
@@ -756,7 +749,7 @@
         <div class="top-bar">
             <div class="loc-pill">
                 <span class="live-dot"></span>
-                <span id="t_loc">Brickell · Miami · 16+ Yrs</span>
+                <span id="t_loc">Miami, FL · Over 16 Years</span>
             </div>
 
             <div class="lang-switch" role="group" aria-label="Language">
@@ -765,23 +758,23 @@
             </div>
         </div>
 
-        <!-- CABECERA EDITORIAL -->
+        <!-- CABECERA EDITORIAL (LOGO SUELTO Y PROTAGONISTA) -->
         <header class="hero-header">
-            <div class="brand-mark-pill">
+            <div class="brand-mark-free">
                 <span class="brand-mark-top">MIAMI</span>
                 <span class="brand-mark-sub">REALTY SOLUTION</span>
             </div>
 
-            <h1 class="hero-h1" id="t_h1">South Florida <span>Condos &amp; Homes</span></h1>
+            <h1 class="hero-h1" id="t_h1">Local Miami <span>Real Estate</span></h1>
             <p class="hero-zones" id="t_zones">Downtown Miami · Brickell · Miami Beach · Sunny Isles · Surfside</p>
         </header>
 
         <!-- BOTÓN PRINCIPAL WHATSAPP (+1 305 728-0840) -->
-        <a id="wppHeroBtn" href="https://wa.me/13057280840?text=Hi!%20I%20would%20like%20to%20inquire%20about%20South%20Florida%20properties." target="_blank" rel="noopener noreferrer" class="tilt-card hero-cta-wpp">
+        <a id="wppHeroBtn" href="https://wa.me/13057280840?text=Hi!%20I%20would%20like%20to%20inquire%20about%20properties%20in%20Miami." target="_blank" rel="noopener noreferrer" class="tilt-card hero-cta-wpp">
             <div class="cta-text-col">
-                <span class="cta-kicker" id="t_wpp_kicker">Direct Real Estate Concierge</span>
-                <span class="cta-title" id="t_wpp_title">Chat on WhatsApp</span>
-                <span class="cta-sub">+1 (305) 728-0840 · Buy, Sell &amp; Pre-Construction</span>
+                <span class="cta-kicker" id="t_wpp_kicker">Miami Realty Solution</span>
+                <span class="cta-title" id="t_wpp_title">WhatsApp · +1 (305) 728-0840</span>
+                <span class="cta-sub" id="t_wpp_sub">Buy · Sell · Rent · Info</span>
             </div>
             <div class="cta-gold-circle" aria-hidden="true">
                 <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
@@ -794,36 +787,36 @@
             <!-- LISTINGS DESTACADOS (MODAL) -->
             <button type="button" class="tilt-card action-card" onclick="openModal('listingsModal')">
                 <div class="card-head-row">
-                    <span class="card-tag" id="t_c1_tag">Portfolio</span>
+                    <span class="card-tag" id="t_c1_tag">Properties</span>
                     <span class="card-icon" aria-hidden="true">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4"/></svg>
                     </span>
                 </div>
                 <div>
                     <h2 class="card-title" id="t_c1_title">Exclusive Listings</h2>
-                    <p class="card-desc" id="t_c1_desc">Waterfront homes, luxury condos &amp; investment deals.</p>
+                    <p class="card-desc" id="t_c1_desc">Homes &amp; properties in South Florida.</p>
                 </div>
             </button>
 
             <!-- COMPRAR / VENDER / TASACIÓN (MODAL INTERACTIVO) -->
             <button type="button" class="tilt-card action-card" onclick="openModal('advisoryModal')">
                 <div class="card-head-row">
-                    <span class="card-tag" id="t_c2_tag">Custom Search</span>
+                    <span class="card-tag" id="t_c2_tag">Search</span>
                     <span class="card-icon" aria-hidden="true">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
                     </span>
                 </div>
                 <div>
                     <h2 class="card-title" id="t_c2_title">Buy · Sell · Valuation</h2>
-                    <p class="card-desc" id="t_c2_desc">Select your neighborhood &amp; goal in 10 seconds.</p>
+                    <p class="card-desc" id="t_c2_desc">Select area &amp; what you are looking for.</p>
                 </div>
             </button>
 
             <!-- SITIO WEB OFICIAL -->
             <a href="https://miamirealtysolution.com/" target="_blank" rel="noopener noreferrer" class="tilt-card action-card is-row bento-span-2">
                 <div>
-                    <span class="card-tag" id="t_c3_tag">Full IDX / MLS Search</span>
-                    <h2 class="card-title" id="t_c3_title">Official Website · miamirealtysolution.com</h2>
+                    <span class="card-tag" id="t_c3_tag">Website</span>
+                    <h2 class="card-title" id="t_c3_title">miamirealtysolution.com</h2>
                 </div>
                 <span class="card-icon" aria-hidden="true">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
@@ -864,7 +857,7 @@
             <button type="button" class="modal-close" onclick="closeModal('listingsModal')">✕</button>
             <div>
                 <h3 class="modal-title" id="t_m1_title">Exclusive Listings</h3>
-                <p class="modal-sub" id="t_m1_sub">Curated South Florida properties · Tap to request details or private tour.</p>
+                <p class="modal-sub" id="t_m1_sub">Listed by Miami Realty Solution Group.</p>
             </div>
 
             <div class="listing-item">
@@ -875,7 +868,7 @@
                 <div class="listing-addr">11920 SW 69th Ct, Pinecrest, FL 33156</div>
                 <div class="listing-meta-row">
                     <span class="listing-specs">6 Beds · 8 Baths · 7,388 SqFt</span>
-                    <a class="btn-mini-gold" href="https://wa.me/13057280840?text=Hi!%20I%20would%20like%20information%20about%2011920%20SW%2069th%20Ct,%20Pinecrest%20($10.7M)." target="_blank" rel="noopener noreferrer">Inquire ↗</a>
+                    <a class="btn-mini-gold" href="https://wa.me/13057280840?text=Hi!%20I%20would%20like%20information%20about%2011920%20SW%2069th%20Ct,%20Pinecrest%20($10.7M)." target="_blank" rel="noopener noreferrer">Contact ↗</a>
                 </div>
             </div>
 
@@ -887,7 +880,7 @@
                 <div class="listing-addr">18975 Collins Ave #801, Sunny Isles, FL 33160</div>
                 <div class="listing-meta-row">
                     <span class="listing-specs">3 Beds · 6 Baths · 2,468 SqFt</span>
-                    <a class="btn-mini-gold" href="https://wa.me/13057280840?text=Hi!%20I%20would%20like%20information%20about%2018975%20Collins%20Ave%20%23801%20($4.7M)." target="_blank" rel="noopener noreferrer">Inquire ↗</a>
+                    <a class="btn-mini-gold" href="https://wa.me/13057280840?text=Hi!%20I%20would%20like%20information%20about%2018975%20Collins%20Ave%20%23801%20($4.7M)." target="_blank" rel="noopener noreferrer">Contact ↗</a>
                 </div>
             </div>
 
@@ -899,7 +892,7 @@
                 <div class="listing-addr">2200 Brickell Ave #421, Miami, FL 33129</div>
                 <div class="listing-meta-row">
                     <span class="listing-specs">3 Beds · 3 Baths · 1,652 SqFt</span>
-                    <a class="btn-mini-gold" href="https://wa.me/13057280840?text=Hi!%20I%20would%20like%20information%20about%202200%20Brickell%20Ave%20%23421%20($2.2M)." target="_blank" rel="noopener noreferrer">Inquire ↗</a>
+                    <a class="btn-mini-gold" href="https://wa.me/13057280840?text=Hi!%20I%20would%20like%20information%20about%202200%20Brickell%20Ave%20%23421%20($2.2M)." target="_blank" rel="noopener noreferrer">Contact ↗</a>
                 </div>
             </div>
 
@@ -911,12 +904,12 @@
                 <div class="listing-addr">580 72nd Street #PH02, Miami Beach, FL 33141</div>
                 <div class="listing-meta-row">
                     <span class="listing-specs">2 Beds · 2 Baths · 995 SqFt</span>
-                    <a class="btn-mini-gold" href="https://wa.me/13057280840?text=Hi!%20I%20would%20like%20information%20about%20580%2072nd%20St%20%23PH02,%20Miami%20Beach%20($1.95M)." target="_blank" rel="noopener noreferrer">Inquire ↗</a>
+                    <a class="btn-mini-gold" href="https://wa.me/13057280840?text=Hi!%20I%20would%20like%20information%20about%20580%2072nd%20St%20%23PH02,%20Miami%20Beach%20($1.95M)." target="_blank" rel="noopener noreferrer">Contact ↗</a>
                 </div>
             </div>
 
             <a href="https://miamirealtysolution.com/listings" target="_blank" rel="noopener noreferrer" class="btn-submit-gold" id="t_m1_all">
-                View All Active Listings ↗
+                View All Listings ↗
             </a>
         </div>
     </div>
@@ -926,34 +919,34 @@
         <div class="modal-panel" onclick="event.stopPropagation()">
             <button type="button" class="modal-close" onclick="closeModal('advisoryModal')">✕</button>
             <div>
-                <h3 class="modal-title" id="t_m2_title">Personalized Advisory</h3>
-                <p class="modal-sub" id="t_m2_sub">Choose your goal and preferred area to connect directly with our team.</p>
+                <h3 class="modal-title" id="t_m2_title">Buy · Sell · Valuation</h3>
+                <p class="modal-sub" id="t_m2_sub">Choose what you need and the area in Miami.</p>
             </div>
 
             <div class="form-field">
-                <span class="form-lbl" id="t_f_goal">1. Goal</span>
+                <span class="form-lbl" id="t_f_goal">1. Option</span>
                 <div class="chip-group" id="goalChips">
                     <button type="button" class="chip-opt active" data-val="Buy">Buy</button>
                     <button type="button" class="chip-opt" data-val="Rent">Rent</button>
-                    <button type="button" class="chip-opt" data-val="Sell / Valuation">Sell / Valuation</button>
-                    <button type="button" class="chip-opt" data-val="Pre-Construction">Pre-Construction</button>
+                    <button type="button" class="chip-opt" data-val="Sell">Sell</button>
+                    <button type="button" class="chip-opt" data-val="Valuation">Valuation</button>
                 </div>
             </div>
 
             <div class="form-field">
-                <span class="form-lbl" id="t_f_zone">2. Area of Interest</span>
+                <span class="form-lbl" id="t_f_zone">2. Area</span>
                 <div class="chip-group" id="zoneChips">
                     <button type="button" class="chip-opt active" data-val="Brickell / Downtown">Brickell</button>
                     <button type="button" class="chip-opt" data-val="Miami Beach">Miami Beach</button>
                     <button type="button" class="chip-opt" data-val="Sunny Isles">Sunny Isles</button>
-                    <button type="button" class="chip-opt" data-val="Surfside / Bal Harbour">Surfside</button>
+                    <button type="button" class="chip-opt" data-val="Surfside">Surfside</button>
                     <button type="button" class="chip-opt" data-val="Aventura">Aventura</button>
                     <button type="button" class="chip-opt" data-val="Pinecrest">Pinecrest</button>
                 </div>
             </div>
 
             <a id="advisorySubmitBtn" href="https://wa.me/13057280840" target="_blank" rel="noopener noreferrer" class="btn-submit-gold">
-                Send Inquiry via WhatsApp ↗
+                Send via WhatsApp ↗
             </a>
         </div>
     </div>
@@ -966,54 +959,56 @@
 
         const I18N = {
             en: {
-                loc: 'Brickell · Miami · 16+ Yrs',
-                h1: 'South Florida <span>Condos &amp; Homes</span>',
+                loc: 'Miami, FL · Over 16 Years',
+                h1: 'Local Miami <span>Real Estate</span>',
                 zones: 'Downtown Miami · Brickell · Miami Beach · Sunny Isles · Surfside',
-                wpp_kicker: 'Direct Real Estate Concierge',
-                wpp_title: 'Chat on WhatsApp',
-                c1_tag: 'Portfolio',
+                wpp_kicker: 'Miami Realty Solution',
+                wpp_title: 'WhatsApp · +1 (305) 728-0840',
+                wpp_sub: 'Buy · Sell · Rent · Info',
+                c1_tag: 'Properties',
                 c1_title: 'Exclusive Listings',
-                c1_desc: 'Waterfront homes, luxury condos & investment deals.',
-                c2_tag: 'Custom Search',
+                c1_desc: 'Homes & properties in South Florida.',
+                c2_tag: 'Search',
                 c2_title: 'Buy · Sell · Valuation',
-                c2_desc: 'Select your neighborhood & goal in 10 seconds.',
-                c3_tag: 'Full IDX / MLS Search',
-                c3_title: 'Official Website · miamirealtysolution.com',
+                c2_desc: 'Select area & what you are looking for.',
+                c3_tag: 'Website',
+                c3_title: 'miamirealtysolution.com',
                 office: 'Office',
                 m1_title: 'Exclusive Listings',
-                m1_sub: 'Curated South Florida properties · Tap to request details or private tour.',
-                m1_all: 'View All Active Listings ↗',
-                m2_title: 'Personalized Advisory',
-                m2_sub: 'Choose your goal and preferred area to connect directly with our team.',
-                f_goal: '1. Goal',
-                f_zone: '2. Area of Interest',
-                m2_send: 'Send Inquiry via WhatsApp ↗',
-                wpp_base: 'Hi! I would like to inquire about South Florida properties.'
+                m1_sub: 'Listed by Miami Realty Solution Group.',
+                m1_all: 'View All Listings ↗',
+                m2_title: 'Buy · Sell · Valuation',
+                m2_sub: 'Choose what you need and the area in Miami.',
+                f_goal: '1. Option',
+                f_zone: '2. Area',
+                m2_send: 'Send via WhatsApp ↗',
+                wpp_base: 'Hi! I would like to inquire about properties in Miami.'
             },
             es: {
-                loc: 'Brickell · Miami · 16+ Años',
-                h1: 'Condos &amp; Casas en <span>South Florida</span>',
+                loc: 'Miami, FL · +16 Años',
+                h1: 'Bienes Raíces <span>en Miami</span>',
                 zones: 'Downtown Miami · Brickell · Miami Beach · Sunny Isles · Surfside',
-                wpp_kicker: 'Asesoría Inmobiliaria Directa',
-                wpp_title: 'Escribir por WhatsApp',
-                c1_tag: 'Portafolio',
-                c1_title: 'Propiedades Exclusivas',
-                c1_desc: 'Casas frente al agua, condominios de lujo e inversión.',
-                c2_tag: 'Búsqueda a Medida',
+                wpp_kicker: 'Miami Realty Solution',
+                wpp_title: 'WhatsApp · +1 (305) 728-0840',
+                wpp_sub: 'Comprar · Vender · Alquilar · Info',
+                c1_tag: 'Propiedades',
+                c1_title: 'Exclusive Listings',
+                c1_desc: 'Casas y propiedades en South Florida.',
+                c2_tag: 'Consulta',
                 c2_title: 'Comprar · Vender · Tasar',
-                c2_desc: 'Elegí tu zona y objetivo en 10 segundos.',
-                c3_tag: 'Buscador Completo IDX / MLS',
-                c3_title: 'Web Oficial · miamirealtysolution.com',
+                c2_desc: 'Elegí la zona y lo que estás buscando.',
+                c3_tag: 'Sitio Web',
+                c3_title: 'miamirealtysolution.com',
                 office: 'Oficina',
-                m1_title: 'Propiedades Exclusivas',
-                m1_sub: 'Selección destacada en South Florida · Consultá por ficha o visita privada.',
+                m1_title: 'Exclusive Listings',
+                m1_sub: 'Propiedades de Miami Realty Solution Group.',
                 m1_all: 'Ver Todas las Propiedades ↗',
-                m2_title: 'Asesoría Personalizada',
-                m2_sub: 'Elegí tu objetivo y zona para conectarte directo con nuestro equipo.',
-                f_goal: '1. Objetivo',
-                f_zone: '2. Zona de Interés',
-                m2_send: 'Enviar Consulta por WhatsApp ↗',
-                wpp_base: '¡Hola! Quisiera consultar por propiedades en Miami / South Florida.'
+                m2_title: 'Comprar · Vender · Tasar',
+                m2_sub: 'Elegí qué necesitás y la zona en Miami.',
+                f_goal: '1. Opción',
+                f_zone: '2. Zona',
+                m2_send: 'Enviar por WhatsApp ↗',
+                wpp_base: '¡Hola! Quisiera consultar por propiedades en Miami.'
             }
         };
 
@@ -1028,6 +1023,7 @@
             document.getElementById('t_zones').textContent = d.zones;
             document.getElementById('t_wpp_kicker').textContent = d.wpp_kicker;
             document.getElementById('t_wpp_title').textContent = d.wpp_title;
+            document.getElementById('t_wpp_sub').textContent = d.wpp_sub;
             document.getElementById('t_c1_tag').textContent = d.c1_tag;
             document.getElementById('t_c1_title').textContent = d.c1_title;
             document.getElementById('t_c1_desc').textContent = d.c1_desc;
@@ -1053,8 +1049,8 @@
 
         function updateAdvisoryLink() {
             const msg = currentLang === 'es'
-                ? `¡Hola! Me gustaría recibir asesoría para *${selGoal}* en la zona de *${selZone}*, Miami.`
-                : `Hi! I would like assistance to *${selGoal}* in *${selZone}*, Miami.`;
+                ? `¡Hola! Quisiera consultar para *${selGoal}* en *${selZone}*, Miami.`
+                : `Hi! I would like to inquire about *${selGoal}* in *${selZone}*, Miami.`;
             document.getElementById('advisorySubmitBtn').href = `https://wa.me/${WPP_PHONE}?text=${encodeURIComponent(msg)}`;
         }
 
@@ -1113,23 +1109,61 @@
         }
 
         /* =========================================================
-           BLINDAJE VIDEO DE FONDO EN MÓVILES
+           VIDEO DE FONDO PING-PONG (IR -> VOLVER -> IR -> VOLVER)
            ========================================================= */
         function initBgVideo() {
             const v = document.getElementById('bgVideo');
             if (!v) return;
             v.defaultMuted = true;
             v.muted = true;
-            v.loop = true;
-            const playSafe = () => {
+            v.loop = false;
+
+            let dir = 1;
+            let revTimer = null;
+
+            const startForward = () => {
+                if (revTimer) { clearInterval(revTimer); revTimer = null; }
+                dir = 1;
+                v.playbackRate = 1;
                 const p = v.play();
                 if (p && typeof p.catch === 'function') p.catch(() => {});
             };
-            v.addEventListener('loadeddata', playSafe, { once: true });
-            v.addEventListener('canplay', playSafe, { once: true });
-            window.addEventListener('touchstart', playSafe, { once: true, passive: true });
-            window.addEventListener('pointerdown', playSafe, { once: true, passive: true });
-            playSafe();
+
+            const startReverse = () => {
+                if (dir === -1) return;
+                dir = -1;
+                try { v.pause(); } catch (_) {}
+                if (revTimer) clearInterval(revTimer);
+
+                let lastTs = performance.now();
+                revTimer = setInterval(() => {
+                    if (dir !== -1) { clearInterval(revTimer); revTimer = null; return; }
+                    if (v.seeking) return;
+                    const now = performance.now();
+                    const dt = Math.min(0.08, Math.max(0.025, (now - lastTs) / 1000));
+                    lastTs = now;
+
+                    if (v.currentTime <= 0.06) {
+                        v.currentTime = 0;
+                        startForward();
+                    } else {
+                        v.currentTime = Math.max(0, v.currentTime - dt);
+                    }
+                }, 33);
+            };
+
+            v.addEventListener('timeupdate', () => {
+                if (dir === 1 && v.duration && v.currentTime >= v.duration - 0.08) {
+                    startReverse();
+                }
+            });
+            v.addEventListener('ended', startReverse);
+
+            v.addEventListener('loadeddata', startForward, { once: true });
+            v.addEventListener('canplay', startForward, { once: true });
+            window.addEventListener('touchstart', () => { if (dir === 1 && v.paused) startForward(); }, { once: true, passive: true });
+            window.addEventListener('pointerdown', () => { if (dir === 1 && v.paused) startForward(); }, { once: true, passive: true });
+            startForward();
         }
 
         window.addEventListener('DOMContentLoaded', () => {
