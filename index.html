@@ -1,464 +1,1144 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Arq. Roberto Esperanza · Arquitectura Sustentable</title>
-    <meta name="description" content="Arq. Roberto Esperanza. Arquitectura Sustentable en La Plata. Diseño y dirección de obra.">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>MIAMI REALTY · South Florida Condos &amp; Homes</title>
+    <meta name="description" content="South Florida Condos &amp; Homes. Downtown Miami, Brickell, Miami Beach, Sunny Isles &amp; Surfside. Over 16+ years of local real estate expertise.">
+    <meta name="theme-color" content="#14315C">
 
-    <!-- PRELOAD DE LA IMAGEN DE FONDO -->
-    <link rel="preload" as="image" href="./pexels-photo-30484316.jpg.jpg">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%2314315C'/><text x='50%' y='55%' dominant-baseline='middle' text-anchor='middle' font-size='44' font-family='sans-serif' font-weight='900' fill='%23FEBF07'>MR</text></svg>" type="image/svg+xml">
 
-    <!-- TIPOGRAFÍAS DE ARQUITECTURA: TENOR SANS + MONTSERRAT -->
+    <!-- TIPOGRAFÍAS EDITORIALES MODERNAS -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Tenor+Sans&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700&family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <style>
         /* ==========================================================================
-           RESET & VARIABLES DE ESTILO
+           1. SISTEMA CROMÁTICO MIAMI REALTY (#14315C + #FEBF07 + #FFFFFF)
            ========================================================================== */
-        * {
+        :root {
+            --mr-navy: #14315C;
+            --mr-navy-deep: #0B1B36;
+            --mr-gold: #FEBF07;
+            --mr-gold-soft: rgba(254, 191, 7, 0.22);
+            --mr-white: #FFFFFF;
+            --mr-soft: rgba(255, 255, 255, 0.84);
+            --mr-muted: rgba(255, 255, 255, 0.58);
+
+            --glass-card: rgba(20, 49, 92, 0.42);
+            --glass-card-hover: rgba(20, 49, 92, 0.60);
+            --glass-border: rgba(255, 255, 255, 0.24);
+            --glass-border-gold: rgba(254, 191, 7, 0.55);
+
+            --font-display: 'Outfit', sans-serif;
+            --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+
+            --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        *, *::before, *::after {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
             -webkit-tap-highlight-color: transparent;
         }
 
-        :root {
-            --font-title: 'Tenor Sans', serif;
-            --font-sans: 'Montserrat', sans-serif;
-            --glass-bg: rgba(255, 255, 255, 0.14);
-            --glass-bg-hover: rgba(255, 255, 255, 0.24);
-            --glass-border: rgba(255, 255, 255, 0.38);
-            --glass-border-hover: rgba(255, 255, 255, 0.75);
-            --text-pure: #FFFFFF;
-            --text-soft: rgba(255, 255, 255, 0.85);
-            --text-muted: rgba(255, 255, 255, 0.55);
+        html {
+            background-color: var(--mr-navy-deep);
+            color: var(--mr-white);
+            scroll-behavior: smooth;
+            max-width: 100%;
+            overflow-x: clip;
         }
 
-        html, body {
-            width: 100%;
-            height: 100%;
-            overflow: hidden;
-            background-color: #121212;
+        body {
             font-family: var(--font-sans);
-            color: var(--text-pure);
+            background-color: var(--mr-navy-deep);
+            color: var(--mr-white);
+            min-height: 100vh;
+            min-height: 100dvh;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: clamp(16px, 4vh, 36px) 16px calc(24px + env(safe-area-inset-bottom, 0px));
+            position: relative;
+            overflow-x: clip;
+            -webkit-font-smoothing: antialiased;
         }
+
+        a { color: inherit; text-decoration: none; }
+        button { font-family: inherit; color: inherit; background: none; border: none; cursor: pointer; }
 
         /* ==========================================================================
-           FONDO FOTOGRÁFICO DE ALTA ARQUITECTURA + OVERLAY EDITORIAL
+           2. ESCENARIO VIDEO FULLSCREEN + GRADIENTE NAVY CINEMATOGRÁFICO
            ========================================================================== */
-        .stage-background {
+        .video-stage {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            overflow: hidden;
+            pointer-events: none;
+            background: radial-gradient(circle at 50% 25%, #1E447D 0%, #14315C 55%, #091529 100%);
+        }
+
+        .video-stage video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+            transform: scale(1.02);
+        }
+
+        .video-scrim {
             position: fixed;
             inset: 0;
             z-index: 1;
-            background-image: url('./pexels-photo-30484316.jpg.jpg');
-            background-size: cover;
-            background-position: center 35%;
-            background-repeat: no-repeat;
-            transform: scale(1.02);
-            transition: transform 6s cubic-bezier(0.25, 1, 0.5, 1);
-        }
-
-        /* Viñeta graduada para contraste superior e inferior */
-        .stage-vignette {
-            position: fixed;
-            inset: 0;
-            z-index: 2;
             pointer-events: none;
-            background: linear-gradient(
-                180deg, 
-                rgba(10, 10, 12, 0.65) 0%, 
-                rgba(10, 10, 12, 0.15) 35%, 
-                rgba(10, 10, 12, 0.25) 60%, 
-                rgba(10, 10, 12, 0.80) 100%
-            );
+            background:
+                radial-gradient(ellipse 85% 60% at 50% 28%, rgba(20, 49, 92, 0.34) 0%, rgba(11, 27, 54, 0.72) 100%),
+                linear-gradient(180deg, rgba(11, 27, 54, 0.62) 0%, rgba(20, 49, 92, 0.28) 45%, rgba(9, 21, 41, 0.84) 100%);
         }
 
         /* ==========================================================================
-           CONTENEDOR PRINCIPAL MOBILE-FIRST (CENTRADO EN PANTALLAS GRANDES)
+           3. SHELL RESPONSIVE (MÓVIL · TABLET · PC)
            ========================================================================== */
-        .mobile-shell {
+        .hub-shell {
             position: relative;
             z-index: 10;
             width: 100%;
-            height: 100vh;
-            height: 100dvh;
-            max-width: 440px;
+            max-width: 540px;
             margin: 0 auto;
-            padding: clamp(36px, 7vh, 60px) 24px clamp(24px, 4vh, 32px);
             display: flex;
             flex-direction: column;
-            justify-content: space-between;
-            align-items: center;
+            gap: 16px;
         }
 
         /* ==========================================================================
-           CABECERA HERO (H1 + SUBTÍTULO BIO)
+           4. TOP BAR MINIMALISTA (UBICACIÓN + IDIOMA EN/ES)
            ========================================================================== */
-        .hero-block {
-            width: 100%;
+        .top-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            animation: fadeSlideDown 0.8s var(--ease-spring) both;
+        }
+
+        .loc-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 6px 12px;
+            border-radius: 999px;
+            background: rgba(20, 49, 92, 0.56);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            font-family: var(--font-mono);
+            font-size: 0.66rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--mr-soft);
+        }
+
+        .live-dot {
+            width: 6.5px;
+            height: 6.5px;
+            border-radius: 50%;
+            background: var(--mr-gold);
+            box-shadow: 0 0 10px var(--mr-gold);
+        }
+
+        .lang-switch {
+            display: inline-flex;
+            align-items: center;
+            background: rgba(20, 49, 92, 0.56);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: 999px;
+            padding: 3px;
+            gap: 2px;
+        }
+
+        .lang-btn {
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-family: var(--font-mono);
+            font-size: 0.65rem;
+            font-weight: 700;
+            color: var(--mr-muted);
+            transition: all 0.2s var(--ease-spring);
+        }
+
+        .lang-btn.active {
+            background: var(--mr-gold);
+            color: var(--mr-navy-deep);
+        }
+
+        /* ==========================================================================
+           5. CABECERA HERO EDITORIAL
+           ========================================================================== */
+        .hero-header {
             text-align: center;
             display: flex;
             flex-direction: column;
             align-items: center;
             gap: 10px;
-            animation: fadeInDown 1.1s cubic-bezier(0.16, 1, 0.3, 1) both;
+            padding: 8px 0 4px;
+            animation: fadeSlideDown 0.9s var(--ease-spring) both;
         }
 
-        .hero-title {
-            font-family: var(--font-title);
-            font-size: clamp(1.85rem, 5.8vw, 2.35rem);
-            font-weight: 400;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-            line-height: 1.15;
-            color: var(--text-pure);
-            text-shadow: 0 4px 18px rgba(0, 0, 0, 0.6);
-        }
-
-        .hero-divider {
-            display: flex;
+        .brand-mark-pill {
+            display: inline-flex;
+            flex-direction: column;
             align-items: center;
-            justify-content: center;
-            gap: 12px;
-            width: 100%;
-            opacity: 0.85;
+            padding: 10px 22px;
+            border-radius: 16px;
+            background: rgba(20, 49, 92, 0.72);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(254, 191, 7, 0.45);
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.25);
         }
 
-        .hero-divider-dot {
-            width: 3.5px;
-            height: 3.5px;
-            background-color: var(--text-pure);
-            border-radius: 50%;
-            opacity: 0.7;
+        .brand-mark-top {
+            font-family: var(--font-display);
+            font-size: clamp(1.55rem, 5vw, 1.9rem);
+            font-weight: 900;
+            letter-spacing: 0.06em;
+            line-height: 1;
+            color: var(--mr-gold);
         }
 
-        .hero-tag {
-            font-size: 0.78rem;
-            letter-spacing: 0.32em;
+        .brand-mark-sub {
+            margin-top: 4px;
+            padding: 2px 8px;
+            background: var(--mr-white);
+            color: var(--mr-navy);
+            font-family: var(--font-mono);
+            font-size: 0.60rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            border-radius: 4px;
             text-transform: uppercase;
+        }
+
+        .hero-h1 {
+            font-family: var(--font-display);
+            font-size: clamp(1.65rem, 5.4vw, 2.25rem);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            line-height: 1.12;
+            color: var(--mr-white);
+            text-shadow: 0 6px 24px rgba(0, 0, 0, 0.55);
+            margin-top: 2px;
+        }
+
+        .hero-h1 span {
+            color: var(--mr-gold);
+        }
+
+        .hero-zones {
+            font-size: clamp(0.76rem, 2.5vw, 0.86rem);
             font-weight: 500;
-            color: var(--text-soft);
-        }
-
-        .hero-bio {
-            font-size: clamp(0.92rem, 2.7vw, 1.02rem);
-            font-weight: 300;
-            line-height: 1.45;
-            color: var(--text-soft);
-            max-width: 310px;
-            margin-top: 6px;
-            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
-            letter-spacing: 0.02em;
+            color: var(--mr-soft);
+            letter-spacing: 0.04em;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
         }
 
         /* ==========================================================================
-           BLOQUE INFERIOR: BOTONERA FROSTED GLASS + CRÉDITO
+           6. TARJETAS PREMIUM 3D CON REFLEJO ESPECULAR SUTIL
            ========================================================================== */
-        .bottom-block {
-            width: 100%;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 20px;
-            animation: fadeInUp 1.1s cubic-bezier(0.16, 1, 0.3, 1) both;
-            animation-delay: 0.15s;
-        }
-
-        .links-group {
-            width: 100%;
-            display: flex;
-            flex-direction: column;
-            gap: 13px;
-        }
-
-        /* ==========================================================================
-           BOTÓN GLASSMORPHISM SOFT ULTRA MODERNO
-           ========================================================================== */
-        .glass-pill-btn {
+        .tilt-card {
+            --mx: 50%;
+            --my: 50%;
             position: relative;
-            width: 100%;
-            height: 56px;
-            border-radius: 999px;
-            background: var(--glass-bg);
-            backdrop-filter: blur(18px) saturate(140%);
-            -webkit-backdrop-filter: blur(18px) saturate(140%);
+            border-radius: 20px;
+            background: var(--glass-card);
+            backdrop-filter: blur(20px) saturate(145%);
+            -webkit-backdrop-filter: blur(20px) saturate(145%);
             border: 1px solid var(--glass-border);
-            color: var(--text-pure);
-            text-decoration: none;
-            display: flex;
-            align-items: center;
-            padding: 0 24px;
-            box-shadow: 
-                0 10px 30px rgba(0, 0, 0, 0.28),
-                inset 0 1px 1px rgba(255, 255, 255, 0.35);
-            transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow:
+                0 14px 34px -8px rgba(0, 0, 0, 0.42),
+                inset 0 1px 0 rgba(255, 255, 255, 0.34);
             overflow: hidden;
+            transform-style: preserve-3d;
+            transition: transform 0.32s var(--ease-spring), border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+            will-change: transform;
         }
 
-        /* Resplandor sutil diagonal */
-        .glass-pill-btn::before {
+        /* Reflejo especular dinámico al pasar el puntero */
+        .tilt-card::before {
             content: '';
             position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.18), transparent);
-            transition: left 0.6s ease;
+            inset: 0;
+            background: radial-gradient(
+                240px circle at var(--mx) var(--my),
+                rgba(254, 191, 7, 0.16) 0%,
+                rgba(255, 255, 255, 0.10) 38%,
+                transparent 72%
+            );
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.28s ease;
+            z-index: 1;
         }
 
-        .glass-pill-btn:hover {
-            background: var(--glass-bg-hover);
-            border-color: var(--glass-border-hover);
-            transform: translateY(-2px);
-            box-shadow: 
-                0 14px 36px rgba(0, 0, 0, 0.38),
-                inset 0 1px 1.5px rgba(255, 255, 255, 0.5);
+        .tilt-card:hover::before { opacity: 1; }
+
+        .tilt-card:hover {
+            background: var(--glass-card-hover);
+            border-color: var(--glass-border-gold);
+            box-shadow:
+                0 20px 44px -10px rgba(0, 0, 0, 0.52),
+                0 0 22px rgba(254, 191, 7, 0.16),
+                inset 0 1px 0 rgba(255, 255, 255, 0.48);
         }
 
-        .glass-pill-btn:hover::before {
-            left: 100%;
+        .tilt-card:active {
+            transform: scale(0.985) !important;
         }
 
-        .glass-pill-btn:active {
-            transform: translateY(0) scale(0.985);
+        .tilt-card > * {
+            position: relative;
+            z-index: 2;
         }
 
-        /* Icono fijo a la izquierda */
-        .btn-icon-slot {
-            width: 26px;
-            height: 26px;
+        /* CTA PRINCIPAL WHATSAPP (CON REFLEJO SUAVE PERIÓDICO) */
+        .hero-cta-wpp {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            padding: 16px 20px;
+            border-radius: 22px;
+            background: linear-gradient(135deg, rgba(20, 49, 92, 0.78) 0%, rgba(11, 27, 54, 0.88) 100%);
+            border: 1.5px solid var(--mr-gold);
+            animation: fadeSlideUp 0.9s var(--ease-spring) 0.08s both;
+        }
+
+        .hero-cta-wpp::after {
+            content: '';
+            position: absolute;
+            top: -40%;
+            left: -70%;
+            width: 45%;
+            height: 180%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.22), transparent);
+            transform: rotate(24deg);
+            pointer-events: none;
+            animation: luxurySheen 6.5s ease-in-out infinite;
+        }
+
+        @keyframes luxurySheen {
+            0%, 62% { left: -70%; }
+            88%, 100% { left: 145%; }
+        }
+
+        .cta-text-col {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            min-width: 0;
+        }
+
+        .cta-kicker {
+            font-family: var(--font-mono);
+            font-size: 0.62rem;
+            font-weight: 700;
+            letter-spacing: 0.10em;
+            text-transform: uppercase;
+            color: var(--mr-gold);
+        }
+
+        .cta-title {
+            font-family: var(--font-display);
+            font-size: clamp(1.08rem, 3.8vw, 1.24rem);
+            font-weight: 800;
+            color: var(--mr-white);
+            line-height: 1.15;
+        }
+
+        .cta-sub {
+            font-size: 0.76rem;
+            color: var(--mr-soft);
+            font-weight: 500;
+        }
+
+        .cta-gold-circle {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            background: var(--mr-gold);
+            color: var(--mr-navy-deep);
             display: flex;
             align-items: center;
             justify-content: center;
             flex-shrink: 0;
+            box-shadow: 0 6px 18px rgba(254, 191, 7, 0.35);
+            transition: transform 0.25s var(--ease-spring);
         }
 
-        .btn-icon-slot svg {
-            width: 21px;
-            height: 21px;
-            fill: var(--text-pure);
-            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+        .hero-cta-wpp:hover .cta-gold-circle {
+            transform: scale(1.08) rotate(8deg);
         }
 
-        /* Texto perfectamente centrado en la píldora */
-        .btn-label-text {
-            flex: 1;
-            text-align: center;
-            font-size: 0.98rem;
-            font-weight: 400;
-            letter-spacing: 0.05em;
-            color: var(--text-pure);
-            margin-right: 26px; /* Compensa el ancho del ícono izquierdo para centrado óptico */
-            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
-        }
+        .cta-gold-circle svg { width: 22px; height: 22px; fill: currentColor; }
 
         /* ==========================================================================
-           CRÉDITO FOOTER
+           7. GRILLA DE ACCIONES INTELIGENTES (RESPONSIVE MÓVIL / TABLET / PC)
            ========================================================================== */
-        .credit-caption {
-            font-size: 0.72rem;
-            letter-spacing: 0.18em;
+        .bento-actions {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 11px;
+            animation: fadeSlideUp 0.9s var(--ease-spring) 0.16s both;
+        }
+
+        @media (max-width: 400px) {
+            .bento-actions { grid-template-columns: 1fr; }
+            .bento-span-2 { grid-column: span 1 !important; }
+        }
+
+        .bento-span-2 { grid-column: span 2; }
+
+        .action-card {
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 12px;
+            text-align: left;
+            min-height: 116px;
+        }
+
+        .action-card.is-row {
+            min-height: auto;
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 18px;
+        }
+
+        .card-head-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+        }
+
+        .card-tag {
+            font-family: var(--font-mono);
+            font-size: 0.60rem;
+            font-weight: 700;
             text-transform: uppercase;
-            color: var(--text-muted);
-            font-weight: 300;
-            text-align: center;
-            user-select: none;
+            letter-spacing: 0.08em;
+            color: var(--mr-gold);
+        }
+
+        .card-icon {
+            width: 30px;
+            height: 30px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--mr-white);
+            flex-shrink: 0;
+        }
+
+        .card-icon svg { width: 15px; height: 15px; }
+
+        .card-title {
+            font-family: var(--font-display);
+            font-size: 1.04rem;
+            font-weight: 700;
+            color: var(--mr-white);
+            line-height: 1.15;
+        }
+
+        .card-desc {
+            font-size: 0.74rem;
+            color: var(--mr-soft);
+            line-height: 1.35;
+            margin-top: 3px;
         }
 
         /* ==========================================================================
-           ANIMACIONES
+           8. BARRA SOCIAL + UBICACIÓN COMPACTA
            ========================================================================== */
-        @keyframes fadeInDown {
-            from {
-                opacity: 0;
-                transform: translateY(-20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+        .social-row {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 10px;
+            animation: fadeSlideUp 0.9s var(--ease-spring) 0.24s both;
         }
 
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+        @media (max-width: 380px) {
+            .social-row { grid-template-columns: 1fr; }
+        }
+
+        .social-pill {
+            padding: 11px 12px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-family: var(--font-display);
+            font-size: 0.84rem;
+            font-weight: 600;
+            color: var(--mr-white);
+        }
+
+        .social-pill svg {
+            width: 17px;
+            height: 17px;
+            flex-shrink: 0;
+            fill: currentColor;
+            color: var(--mr-gold);
+        }
+
+        .hub-footer {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            padding-top: 4px;
+            animation: fadeSlideUp 0.9s var(--ease-spring) 0.30s both;
+        }
+
+        .footer-addr {
+            font-size: 0.72rem;
+            color: var(--mr-soft);
+            letter-spacing: 0.03em;
+        }
+
+        .footer-copy {
+            font-family: var(--font-mono);
+            font-size: 0.62rem;
+            color: var(--mr-muted);
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        /* ==========================================================================
+           9. MODALES MINIMALISTAS (LISTINGS & HOME VALUATION)
+           ========================================================================== */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            background: rgba(8, 18, 36, 0.80);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.25s ease, visibility 0.25s ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-panel {
+            width: 100%;
+            max-width: 480px;
+            max-height: 88dvh;
+            overflow-y: auto;
+            background: linear-gradient(165deg, rgba(20, 49, 92, 0.96) 0%, rgba(10, 24, 48, 0.98) 100%);
+            border: 1.5px solid rgba(254, 191, 7, 0.45);
+            border-radius: 24px;
+            padding: 22px 18px;
+            box-shadow: 0 28px 64px rgba(0, 0, 0, 0.65);
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            position: relative;
+            transform: translateY(14px) scale(0.97);
+            transition: transform 0.28s var(--ease-spring);
+        }
+
+        .modal-overlay.active .modal-panel {
+            transform: translateY(0) scale(1);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid var(--glass-border);
+            color: var(--mr-white);
+            font-size: 14px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-close:hover { background: var(--mr-gold); color: var(--mr-navy-deep); }
+
+        .modal-title {
+            font-family: var(--font-display);
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: var(--mr-gold);
+            padding-right: 36px;
+        }
+
+        .modal-sub {
+            font-size: 0.78rem;
+            color: var(--mr-soft);
+            margin-top: 2px;
+        }
+
+        .listing-item {
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: 16px;
+            padding: 13px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .listing-top {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .listing-price {
+            font-family: var(--font-display);
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: var(--mr-gold);
+        }
+
+        .listing-area {
+            font-family: var(--font-mono);
+            font-size: 0.62rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--mr-soft);
+            background: rgba(255, 255, 255, 0.10);
+            padding: 2px 8px;
+            border-radius: 999px;
+        }
+
+        .listing-addr {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--mr-white);
+        }
+
+        .listing-meta-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-top: 2px;
+        }
+
+        .listing-specs {
+            font-family: var(--font-mono);
+            font-size: 0.68rem;
+            color: var(--mr-muted);
+        }
+
+        .btn-mini-gold {
+            padding: 6px 12px;
+            border-radius: 999px;
+            background: var(--mr-gold);
+            color: var(--mr-navy-deep);
+            font-family: var(--font-display);
+            font-size: 0.74rem;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        /* Selector rápido Valuation / Advisory */
+        .form-field {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .form-lbl {
+            font-family: var(--font-mono);
+            font-size: 0.64rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--mr-gold);
+        }
+
+        .chip-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+        }
+
+        .chip-opt {
+            padding: 7px 12px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--mr-white);
+            transition: all 0.2s var(--ease-spring);
+        }
+
+        .chip-opt.active {
+            background: var(--mr-gold);
+            color: var(--mr-navy-deep);
+            border-color: var(--mr-gold);
+        }
+
+        .btn-submit-gold {
+            width: 100%;
+            padding: 13px;
+            border-radius: 14px;
+            background: var(--mr-gold);
+            color: var(--mr-navy-deep);
+            font-family: var(--font-display);
+            font-size: 0.92rem;
+            font-weight: 800;
+            text-align: center;
+            box-shadow: 0 8px 22px rgba(254, 191, 7, 0.30);
+        }
+
+        @keyframes fadeSlideDown {
+            from { opacity: 0; transform: translateY(-16px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeSlideUp {
+            from { opacity: 0; transform: translateY(16px); }
+            to { opacity: 1; transform: translateY(0); }
         }
     </style>
 </head>
 <body>
 
-    <!-- FONDO DE FOTO ARQUITECTÓNICA -->
-    <div class="stage-background" aria-hidden="true"></div>
+    <!-- 1. VIDEO FULLSCREEN DE FONDO -->
+    <div class="video-stage" aria-hidden="true">
+        <video id="bgVideo" autoplay loop muted playsinline webkit-playsinline preload="auto">
+            <source src="./fondomiamiplayaycalle.mp4#t=0.001" type="video/mp4">
+            <source src="https://raw.githubusercontent.com/linkuniversal/arquitectura/main/fondomiamiplayaycalle.mp4#t=0.001" type="video/mp4">
+        </video>
+    </div>
+    <div class="video-scrim" aria-hidden="true"></div>
 
-    <!-- VELO DE GRADIENTE OSCURO -->
-    <div class="stage-vignette" aria-hidden="true"></div>
+    <!-- 2. CONTENEDOR PRINCIPAL -->
+    <main class="hub-shell">
 
-    <!-- ENVOLVENTE MÓVIL EDITORIAL -->
-    <main class="mobile-shell">
-
-        <!-- CABECERA PRINCIPAL -->
-        <header class="hero-block">
-            <h1 class="hero-title">Arq. Roberto Esperanza</h1>
-            
-            <div class="hero-divider">
-                <span class="hero-divider-dot"></span>
-                <span class="hero-tag">Arquitectura</span>
-                <span class="hero-divider-dot"></span>
+        <!-- BARRA SUPERIOR -->
+        <div class="top-bar">
+            <div class="loc-pill">
+                <span class="live-dot"></span>
+                <span id="t_loc">Brickell · Miami · 16+ Yrs</span>
             </div>
 
-            <p class="hero-bio">
-                Arquitectura Sustentable en La Plata
-            </p>
+            <div class="lang-switch" role="group" aria-label="Language">
+                <button type="button" class="lang-btn active" id="btnEn" onclick="setLang('en')">EN</button>
+                <button type="button" class="lang-btn" id="btnEs" onclick="setLang('es')">ES</button>
+            </div>
+        </div>
+
+        <!-- CABECERA EDITORIAL -->
+        <header class="hero-header">
+            <div class="brand-mark-pill">
+                <span class="brand-mark-top">MIAMI</span>
+                <span class="brand-mark-sub">REALTY SOLUTION</span>
+            </div>
+
+            <h1 class="hero-h1" id="t_h1">South Florida <span>Condos &amp; Homes</span></h1>
+            <p class="hero-zones" id="t_zones">Downtown Miami · Brickell · Miami Beach · Sunny Isles · Surfside</p>
         </header>
 
-        <!-- SECCIÓN DE CONTACTO: BOTONERA TRANSLÚCIDA -->
-        <section class="bottom-block" aria-label="Contacto directo">
-            
-            <div class="links-group">
-                <!-- INSTAGRAM -->
-                <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="glass-pill-btn" aria-label="Instagram">
-                    <span class="btn-icon-slot">
-                        <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-                    </span>
-                    <span class="btn-label-text">Instagram</span>
-                </a>
-
-                <!-- LINKEDIN -->
-                <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="glass-pill-btn" aria-label="LinkedIn">
-                    <span class="btn-icon-slot">
-                        <svg viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
-                    </span>
-                    <span class="btn-label-text">LinkedIn</span>
-                </a>
-
-                <!-- WHATSAPP -->
-                <a href="https://wa.me/5492210000000?text=%C2%A1Hola%20Arq.%20Roberto%20Esperanza!%20Te%20contacto%20desde%20tu%20sitio%20web." target="_blank" rel="noopener noreferrer" class="glass-pill-btn" aria-label="WhatsApp">
-                    <span class="btn-icon-slot">
-                        <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
-                    </span>
-                    <span class="btn-label-text">WhatsApp</span>
-                </a>
+        <!-- BOTÓN PRINCIPAL WHATSAPP (+1 305 728-0840) -->
+        <a id="wppHeroBtn" href="https://wa.me/13057280840?text=Hi!%20I%20would%20like%20to%20inquire%20about%20South%20Florida%20properties." target="_blank" rel="noopener noreferrer" class="tilt-card hero-cta-wpp">
+            <div class="cta-text-col">
+                <span class="cta-kicker" id="t_wpp_kicker">Direct Real Estate Concierge</span>
+                <span class="cta-title" id="t_wpp_title">Chat on WhatsApp</span>
+                <span class="cta-sub">+1 (305) 728-0840 · Buy, Sell &amp; Pre-Construction</span>
             </div>
+            <div class="cta-gold-circle" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+            </div>
+        </a>
 
-            <!-- CRÉDITO DEL DESARROLLADOR -->
-            <footer class="credit-caption">
-                2026 — JC Producción
-            </footer>
+        <!-- ACCIONES INTELIGENTES -->
+        <section class="bento-actions" aria-label="Property Services">
+
+            <!-- LISTINGS DESTACADOS (MODAL) -->
+            <button type="button" class="tilt-card action-card" onclick="openModal('listingsModal')">
+                <div class="card-head-row">
+                    <span class="card-tag" id="t_c1_tag">Portfolio</span>
+                    <span class="card-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4"/></svg>
+                    </span>
+                </div>
+                <div>
+                    <h2 class="card-title" id="t_c1_title">Exclusive Listings</h2>
+                    <p class="card-desc" id="t_c1_desc">Waterfront homes, luxury condos &amp; investment deals.</p>
+                </div>
+            </button>
+
+            <!-- COMPRAR / VENDER / TASACIÓN (MODAL INTERACTIVO) -->
+            <button type="button" class="tilt-card action-card" onclick="openModal('advisoryModal')">
+                <div class="card-head-row">
+                    <span class="card-tag" id="t_c2_tag">Custom Search</span>
+                    <span class="card-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                    </span>
+                </div>
+                <div>
+                    <h2 class="card-title" id="t_c2_title">Buy · Sell · Valuation</h2>
+                    <p class="card-desc" id="t_c2_desc">Select your neighborhood &amp; goal in 10 seconds.</p>
+                </div>
+            </button>
+
+            <!-- SITIO WEB OFICIAL -->
+            <a href="https://miamirealtysolution.com/" target="_blank" rel="noopener noreferrer" class="tilt-card action-card is-row bento-span-2">
+                <div>
+                    <span class="card-tag" id="t_c3_tag">Full IDX / MLS Search</span>
+                    <h2 class="card-title" id="t_c3_title">Official Website · miamirealtysolution.com</h2>
+                </div>
+                <span class="card-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+                </span>
+            </a>
 
         </section>
 
+        <!-- REDES SOCIALES Y UBICACIÓN -->
+        <nav class="social-row" aria-label="Social & Office">
+            <a href="https://instagram.com/miamirealtysolution/" target="_blank" rel="noopener noreferrer" class="tilt-card social-pill">
+                <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                <span>Instagram</span>
+            </a>
+
+            <a href="https://www.linkedin.com/company/miami-realty-solution-group/" target="_blank" rel="noopener noreferrer" class="tilt-card social-pill">
+                <svg viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                <span>LinkedIn</span>
+            </a>
+
+            <a href="https://maps.google.com/?q=90+SW+3rd+St+CU3,+Miami,+FL+33130" target="_blank" rel="noopener noreferrer" class="tilt-card social-pill">
+                <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                <span id="t_office">Office</span>
+            </a>
+        </nav>
+
+        <!-- FOOTER MINIMAL -->
+        <footer class="hub-footer">
+            <p class="footer-addr">90 SW 3rd St CU3, Miami, FL 33130 · +1 (305) 728-0840</p>
+            <p class="footer-copy">© 2026 Miami Realty Solution Group</p>
+        </footer>
+
     </main>
 
-    <!-- ==========================================================================
-         ACELERACIÓN EXTREMA: WEB WORKERS + WEBASSEMBLY (WASM) + SERVICE WORKER
-         ========================================================================== -->
+    <!-- MODAL 1: EXCLUSIVE LISTINGS -->
+    <div class="modal-overlay" id="listingsModal" onclick="closeModal('listingsModal', event)">
+        <div class="modal-panel" onclick="event.stopPropagation()">
+            <button type="button" class="modal-close" onclick="closeModal('listingsModal')">✕</button>
+            <div>
+                <h3 class="modal-title" id="t_m1_title">Exclusive Listings</h3>
+                <p class="modal-sub" id="t_m1_sub">Curated South Florida properties · Tap to request details or private tour.</p>
+            </div>
+
+            <div class="listing-item">
+                <div class="listing-top">
+                    <span class="listing-price">$10,700,000</span>
+                    <span class="listing-area">Pinecrest</span>
+                </div>
+                <div class="listing-addr">11920 SW 69th Ct, Pinecrest, FL 33156</div>
+                <div class="listing-meta-row">
+                    <span class="listing-specs">6 Beds · 8 Baths · 7,388 SqFt</span>
+                    <a class="btn-mini-gold" href="https://wa.me/13057280840?text=Hi!%20I%20would%20like%20information%20about%2011920%20SW%2069th%20Ct,%20Pinecrest%20($10.7M)." target="_blank" rel="noopener noreferrer">Inquire ↗</a>
+                </div>
+            </div>
+
+            <div class="listing-item">
+                <div class="listing-top">
+                    <span class="listing-price">$4,700,000</span>
+                    <span class="listing-area">Sunny Isles Beach</span>
+                </div>
+                <div class="listing-addr">18975 Collins Ave #801, Sunny Isles, FL 33160</div>
+                <div class="listing-meta-row">
+                    <span class="listing-specs">3 Beds · 6 Baths · 2,468 SqFt</span>
+                    <a class="btn-mini-gold" href="https://wa.me/13057280840?text=Hi!%20I%20would%20like%20information%20about%2018975%20Collins%20Ave%20%23801%20($4.7M)." target="_blank" rel="noopener noreferrer">Inquire ↗</a>
+                </div>
+            </div>
+
+            <div class="listing-item">
+                <div class="listing-top">
+                    <span class="listing-price">$2,200,000</span>
+                    <span class="listing-area">Brickell</span>
+                </div>
+                <div class="listing-addr">2200 Brickell Ave #421, Miami, FL 33129</div>
+                <div class="listing-meta-row">
+                    <span class="listing-specs">3 Beds · 3 Baths · 1,652 SqFt</span>
+                    <a class="btn-mini-gold" href="https://wa.me/13057280840?text=Hi!%20I%20would%20like%20information%20about%202200%20Brickell%20Ave%20%23421%20($2.2M)." target="_blank" rel="noopener noreferrer">Inquire ↗</a>
+                </div>
+            </div>
+
+            <div class="listing-item">
+                <div class="listing-top">
+                    <span class="listing-price">$1,950,000</span>
+                    <span class="listing-area">Miami Beach</span>
+                </div>
+                <div class="listing-addr">580 72nd Street #PH02, Miami Beach, FL 33141</div>
+                <div class="listing-meta-row">
+                    <span class="listing-specs">2 Beds · 2 Baths · 995 SqFt</span>
+                    <a class="btn-mini-gold" href="https://wa.me/13057280840?text=Hi!%20I%20would%20like%20information%20about%20580%2072nd%20St%20%23PH02,%20Miami%20Beach%20($1.95M)." target="_blank" rel="noopener noreferrer">Inquire ↗</a>
+                </div>
+            </div>
+
+            <a href="https://miamirealtysolution.com/listings" target="_blank" rel="noopener noreferrer" class="btn-submit-gold" id="t_m1_all">
+                View All Active Listings ↗
+            </a>
+        </div>
+    </div>
+
+    <!-- MODAL 2: BUY / SELL / VALUATION -->
+    <div class="modal-overlay" id="advisoryModal" onclick="closeModal('advisoryModal', event)">
+        <div class="modal-panel" onclick="event.stopPropagation()">
+            <button type="button" class="modal-close" onclick="closeModal('advisoryModal')">✕</button>
+            <div>
+                <h3 class="modal-title" id="t_m2_title">Personalized Advisory</h3>
+                <p class="modal-sub" id="t_m2_sub">Choose your goal and preferred area to connect directly with our team.</p>
+            </div>
+
+            <div class="form-field">
+                <span class="form-lbl" id="t_f_goal">1. Goal</span>
+                <div class="chip-group" id="goalChips">
+                    <button type="button" class="chip-opt active" data-val="Buy">Buy</button>
+                    <button type="button" class="chip-opt" data-val="Rent">Rent</button>
+                    <button type="button" class="chip-opt" data-val="Sell / Valuation">Sell / Valuation</button>
+                    <button type="button" class="chip-opt" data-val="Pre-Construction">Pre-Construction</button>
+                </div>
+            </div>
+
+            <div class="form-field">
+                <span class="form-lbl" id="t_f_zone">2. Area of Interest</span>
+                <div class="chip-group" id="zoneChips">
+                    <button type="button" class="chip-opt active" data-val="Brickell / Downtown">Brickell</button>
+                    <button type="button" class="chip-opt" data-val="Miami Beach">Miami Beach</button>
+                    <button type="button" class="chip-opt" data-val="Sunny Isles">Sunny Isles</button>
+                    <button type="button" class="chip-opt" data-val="Surfside / Bal Harbour">Surfside</button>
+                    <button type="button" class="chip-opt" data-val="Aventura">Aventura</button>
+                    <button type="button" class="chip-opt" data-val="Pinecrest">Pinecrest</button>
+                </div>
+            </div>
+
+            <a id="advisorySubmitBtn" href="https://wa.me/13057280840" target="_blank" rel="noopener noreferrer" class="btn-submit-gold">
+                Send Inquiry via WhatsApp ↗
+            </a>
+        </div>
+    </div>
+
     <script>
-    (function() {
-        'use strict';
+        const WPP_PHONE = '13057280840';
+        let currentLang = 'en';
+        let selGoal = 'Buy';
+        let selZone = 'Brickell / Downtown';
 
-        /* 1. MÓDULO WEBASSEMBLY NATIVO (Binario WASM puro inline compilado)
-           Exporta: lerp(current: f32, target: f32, factor: f32) -> f32
-           Cálculo de interpolación en sub-nanosegundos sin sobrecargar el garbage collector */
-        const wasmBytecode = new Uint8Array([
-            0x00, 0x61, 0x73, 0x6d, 0x01, 0x00, 0x00, 0x00, // Magic & Version
-            0x01, 0x08, 0x01, 0x60, 0x03, 0x7d, 0x7d, 0x7d, 0x01, 0x7d, // Type Section: (f32,f32,f32)->f32
-            0x03, 0x02, 0x01, 0x00,                         // Function Section
-            0x07, 0x08, 0x01, 0x04, 0x6c, 0x65, 0x72, 0x70, 0x00, 0x00, // Export "lerp"
-            0x0a, 0x0e, 0x01, 0x0c, 0x00, 0x20, 0x00, 0x20, 0x01, 0x20, 0x00, 0x93, 0x20, 0x02, 0x94, 0x92, 0x0b // Code: f32 math
-        ]);
+        const I18N = {
+            en: {
+                loc: 'Brickell · Miami · 16+ Yrs',
+                h1: 'South Florida <span>Condos &amp; Homes</span>',
+                zones: 'Downtown Miami · Brickell · Miami Beach · Sunny Isles · Surfside',
+                wpp_kicker: 'Direct Real Estate Concierge',
+                wpp_title: 'Chat on WhatsApp',
+                c1_tag: 'Portfolio',
+                c1_title: 'Exclusive Listings',
+                c1_desc: 'Waterfront homes, luxury condos & investment deals.',
+                c2_tag: 'Custom Search',
+                c2_title: 'Buy · Sell · Valuation',
+                c2_desc: 'Select your neighborhood & goal in 10 seconds.',
+                c3_tag: 'Full IDX / MLS Search',
+                c3_title: 'Official Website · miamirealtysolution.com',
+                office: 'Office',
+                m1_title: 'Exclusive Listings',
+                m1_sub: 'Curated South Florida properties · Tap to request details or private tour.',
+                m1_all: 'View All Active Listings ↗',
+                m2_title: 'Personalized Advisory',
+                m2_sub: 'Choose your goal and preferred area to connect directly with our team.',
+                f_goal: '1. Goal',
+                f_zone: '2. Area of Interest',
+                m2_send: 'Send Inquiry via WhatsApp ↗',
+                wpp_base: 'Hi! I would like to inquire about South Florida properties.'
+            },
+            es: {
+                loc: 'Brickell · Miami · 16+ Años',
+                h1: 'Condos &amp; Casas en <span>South Florida</span>',
+                zones: 'Downtown Miami · Brickell · Miami Beach · Sunny Isles · Surfside',
+                wpp_kicker: 'Asesoría Inmobiliaria Directa',
+                wpp_title: 'Escribir por WhatsApp',
+                c1_tag: 'Portafolio',
+                c1_title: 'Propiedades Exclusivas',
+                c1_desc: 'Casas frente al agua, condominios de lujo e inversión.',
+                c2_tag: 'Búsqueda a Medida',
+                c2_title: 'Comprar · Vender · Tasar',
+                c2_desc: 'Elegí tu zona y objetivo en 10 segundos.',
+                c3_tag: 'Buscador Completo IDX / MLS',
+                c3_title: 'Web Oficial · miamirealtysolution.com',
+                office: 'Oficina',
+                m1_title: 'Propiedades Exclusivas',
+                m1_sub: 'Selección destacada en South Florida · Consultá por ficha o visita privada.',
+                m1_all: 'Ver Todas las Propiedades ↗',
+                m2_title: 'Asesoría Personalizada',
+                m2_sub: 'Elegí tu objetivo y zona para conectarte directo con nuestro equipo.',
+                f_goal: '1. Objetivo',
+                f_zone: '2. Zona de Interés',
+                m2_send: 'Enviar Consulta por WhatsApp ↗',
+                wpp_base: '¡Hola! Quisiera consultar por propiedades en Miami / South Florida.'
+            }
+        };
 
-        /* 2. DEDICATED WEB WORKER INLINE CON WEBASSEMBLY
-           Maneja prefetch fuera del hilo principal (off-main-thread) y sincroniza datos de cálculo */
-        const workerSource = `
-            let wasmInstance = null;
-            self.onmessage = async (e) => {
-                const { type, buffer, payload } = e.data;
-                if (type === 'INIT_WASM') {
-                    const module = await WebAssembly.compile(buffer);
-                    wasmInstance = await WebAssembly.instantiate(module);
-                    self.postMessage({ type: 'WASM_READY' });
-                } else if (type === 'PRELOAD_ASSETS') {
-                    payload.assets.forEach(url => {
-                        fetch(url, { mode: 'no-cors', priority: 'high' }).catch(() => {});
-                    });
-                }
-            };
-        `;
+        function setLang(lang) {
+            currentLang = lang;
+            const d = I18N[lang];
+            document.getElementById('btnEn').classList.toggle('active', lang === 'en');
+            document.getElementById('btnEs').classList.toggle('active', lang === 'es');
 
-        try {
-            const workerBlob = new Blob([workerSource], { type: 'application/javascript' });
-            const computationWorker = new Worker(URL.createObjectURL(workerBlob));
+            document.getElementById('t_loc').textContent = d.loc;
+            document.getElementById('t_h1').innerHTML = d.h1;
+            document.getElementById('t_zones').textContent = d.zones;
+            document.getElementById('t_wpp_kicker').textContent = d.wpp_kicker;
+            document.getElementById('t_wpp_title').textContent = d.wpp_title;
+            document.getElementById('t_c1_tag').textContent = d.c1_tag;
+            document.getElementById('t_c1_title').textContent = d.c1_title;
+            document.getElementById('t_c1_desc').textContent = d.c1_desc;
+            document.getElementById('t_c2_tag').textContent = d.c2_tag;
+            document.getElementById('t_c2_title').textContent = d.c2_title;
+            document.getElementById('t_c2_desc').textContent = d.c2_desc;
+            document.getElementById('t_c3_tag').textContent = d.c3_tag;
+            document.getElementById('t_c3_title').textContent = d.c3_title;
+            document.getElementById('t_office').textContent = d.office;
 
-            computationWorker.postMessage({
-                type: 'INIT_WASM',
-                buffer: wasmBytecode.buffer
-            }, [wasmBytecode.buffer]);
+            document.getElementById('t_m1_title').textContent = d.m1_title;
+            document.getElementById('t_m1_sub').textContent = d.m1_sub;
+            document.getElementById('t_m1_all').textContent = d.m1_all;
+            document.getElementById('t_m2_title').textContent = d.m2_title;
+            document.getElementById('t_m2_sub').textContent = d.m2_sub;
+            document.getElementById('t_f_goal').textContent = d.f_goal;
+            document.getElementById('t_f_zone').textContent = d.f_zone;
+            document.getElementById('advisorySubmitBtn').textContent = d.m2_send;
 
-            // Precarga ultra rápida de recursos críticos fuera de la UI
-            computationWorker.postMessage({
-                type: 'PRELOAD_ASSETS',
-                payload: {
-                    assets: [
-                        './pexels-photo-30484316.jpg.jpg',
-                        'https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Tenor+Sans&display=swap'
-                    ]
-                }
-            });
-        } catch(e) {}
-
-        /* 3. SERVICE WORKER INLINE CON CACHE-FIRST ULTRA-RÁPIDO
-           Guarda la página, las fuentes y la imagen de fondo en CacheStorage.
-           La próxima visita o recarga se sirve con latencia de 0 ms */
-        if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
-            const swCode = `
-                const CACHE_NAME = 'esperanza-v1';
-                const CRITICAL_ASSETS = [
-                    './',
-                    './pexels-photo-30484316.jpg.jpg'
-                ];
-
-                self.addEventListener('install', event => {
-                    self.skipWaiting();
-                    event.waitUntil(
-                        caches.open(CACHE_NAME).then(cache => cache.addAll(CRITICAL_ASSETS)).catch(() => {})
-                    );
-                });
-
-                self.addEventListener('activate', event => {
-                    event.waitUntil(self.clients.claim());
-                });
-
-                self.addEventListener('fetch', event => {
-                    event.respondWith(
-                        caches.match(event.request).then(cachedResponse => {
-                            if (cachedResponse) {
-                                fetch(event.request).then(networkResponse => {
-                                    if (networkResponse && networkResponse.status === 200) {
-                                        caches.open(CACHE_NAME).then(cache => cache.put(event.request, networkResponse));
-                                    }
-                                }).catch(() => {});
-                                return cachedResponse;
-                            }
-                            return fetch(event.request);
-                        })
-                    );
-                });
-            `;
-
-            const swBlob = new Blob([swCode], { type: 'application/javascript' });
-            navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
+            document.getElementById('wppHeroBtn').href = `https://wa.me/${WPP_PHONE}?text=${encodeURIComponent(d.wpp_base)}`;
+            updateAdvisoryLink();
         }
-    })();
+
+        function updateAdvisoryLink() {
+            const msg = currentLang === 'es'
+                ? `¡Hola! Me gustaría recibir asesoría para *${selGoal}* en la zona de *${selZone}*, Miami.`
+                : `Hi! I would like assistance to *${selGoal}* in *${selZone}*, Miami.`;
+            document.getElementById('advisorySubmitBtn').href = `https://wa.me/${WPP_PHONE}?text=${encodeURIComponent(msg)}`;
+        }
+
+        function setupChips(groupId, onSelect) {
+            const group = document.getElementById(groupId);
+            if (!group) return;
+            group.querySelectorAll('.chip-opt').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    group.querySelectorAll('.chip-opt').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    onSelect(btn.dataset.val);
+                    updateAdvisoryLink();
+                });
+            });
+        }
+
+        function openModal(id) {
+            document.getElementById(id)?.classList.add('active');
+        }
+
+        function closeModal(id, e) {
+            if (e && e.target !== document.getElementById(id)) return;
+            document.getElementById(id)?.classList.remove('active');
+        }
+
+        window.addEventListener('keydown', e => {
+            if (e.key === 'Escape') {
+                document.querySelectorAll('.modal-overlay.active').forEach(m => m.classList.remove('active'));
+            }
+        });
+
+        /* =========================================================
+           MOVIMIENTO 3D SUTIL + REFLEJO ESPECULAR (SOLO PUNTERO FINO)
+           ========================================================= */
+        function initSubtle3DTilt() {
+            if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+            const maxDeg = 4;
+
+            document.querySelectorAll('.tilt-card').forEach(card => {
+                card.addEventListener('pointermove', e => {
+                    const rect = card.getBoundingClientRect();
+                    const px = (e.clientX - rect.left) / Math.max(1, rect.width);
+                    const py = (e.clientY - rect.top) / Math.max(1, rect.height);
+                    const rx = ((0.5 - py) * 2 * maxDeg).toFixed(2);
+                    const ry = ((px - 0.5) * 2 * maxDeg).toFixed(2);
+
+                    card.style.setProperty('--mx', `${(px * 100).toFixed(1)}%`);
+                    card.style.setProperty('--my', `${(py * 100).toFixed(1)}%`);
+                    card.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-2px)`;
+                });
+
+                card.addEventListener('pointerleave', () => {
+                    card.style.transform = '';
+                });
+            });
+        }
+
+        /* =========================================================
+           BLINDAJE VIDEO DE FONDO EN MÓVILES
+           ========================================================= */
+        function initBgVideo() {
+            const v = document.getElementById('bgVideo');
+            if (!v) return;
+            v.defaultMuted = true;
+            v.muted = true;
+            v.loop = true;
+            const playSafe = () => {
+                const p = v.play();
+                if (p && typeof p.catch === 'function') p.catch(() => {});
+            };
+            v.addEventListener('loadeddata', playSafe, { once: true });
+            v.addEventListener('canplay', playSafe, { once: true });
+            window.addEventListener('touchstart', playSafe, { once: true, passive: true });
+            window.addEventListener('pointerdown', playSafe, { once: true, passive: true });
+            playSafe();
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            setupChips('goalChips', val => { selGoal = val; });
+            setupChips('zoneChips', val => { selZone = val; });
+            setLang('en');
+            initSubtle3DTilt();
+            initBgVideo();
+        });
     </script>
 </body>
 </html>
